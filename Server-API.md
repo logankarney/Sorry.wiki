@@ -2,7 +2,7 @@
 
 All communication between the client and server is done in JSON. Since we're using low-level TCP and reading line by line, make sure the JSON doesn't have any newlines in it.
 
-**NOTE:** In the examples, all strings are verbatim unless there's brackets around it, e.g. `[string]`, in which case it's a variable. 
+**NOTE:** In the code examples, all strings are verbatim unless there's brackets around it, e.g. `[string]`, in which case it's a variable. 
 
 ## Client to Server API
 All JSON will be formatted as `{"event": "[event_type]", "data": {}}`, where `data` is an object with different fields depending on the `event_type` specified. In addition to the return values listed below, all events can return a message with a `type` of [`error`](#error).
