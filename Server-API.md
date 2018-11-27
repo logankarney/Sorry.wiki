@@ -5,40 +5,40 @@ All communication between the client and server is done in JSON. Since we're usi
 **NOTE:** In the code examples, all strings are verbatim unless there's brackets around it, e.g. `[string]`, in which case it's a variable. 
 
 ## Client to Server API
-All JSON will be formatted as `{"event": "[event_type]", "data": {}}`, where `data` is an object with different fields depending on the `event_type` specified. In addition to the return values listed below, all events can return a message with a `type` of [`error`](#error).
+All JSON will be formatted as `{"command": "[command_type]", "data": {}}`, where `data` is an object with different fields depending on the `command_type` specified. In addition to the return values listed below, all events can return a message with a `event` of [`error`](#error).
 
 Clients may add more fields to `data` if desired, these will be ignored normally but could be useful for debugging, as they will be sent in any [`error`](#error) response.
 
-### Event Types
+### Command Types
 
 #### `register_user`
 Data fields:
 * `username`: Desired username of the player
  
-Return values: [`user_registered`](#user_registered)
+Return events: [`user_registered`](#user_registered)
 
 #### `get_game_list`
 Data fields: None  
 Note: You still need to send a `data` object in the JSON, just make it an empty string
 
-Return values: [`game_list`](#game_list)
+Return events: [`game_list`](#game_list)
 
 #### `join_game`
 Data fields: 
 * `color`: Desired color of the player, must be `yellow`, `blue`, `red`, or `green`
 * `name`: name of the game to join
 
-Return values: [`game_data`](#game_data), [`player_joined`](#player_joined)
+Return events: [`game_data`](#game_data), [`player_joined`](#player_joined)
 
 #### `create_game`
 Data fields:
 * `name`: Name of the game to create
 * `color`: Desired color of the player, must be `yellow`, `blue`, `red`, or `green`
   
-Return values: [`game_data`](#game_data), [`player_joined`](#player_joined)
+Return events: [`game_data`](#game_data), [`player_joined`](#player_joined)
 
 ## Server to Client API
-All JSON from the server will be in the format `{type: "type", data: {}}` where `type` is one of the below types and `data` is an object with the fields specified per type below
+All JSON from the server will be in the format `{"event": "[event_type]", data: {}}` where `event` is one of the below types and `data` is an object with the fields specified per type below
 
 ### Event types
 
@@ -102,7 +102,7 @@ Example:
 ```
 
 #### `error`
-Sent as a response to any [client event](#client-to-server-api) that fails for some reason
+Sent as a response to any [client command](#client-to-server-api) that fails for some reason
 
 Data fields:
 * `text`: Description of the error
