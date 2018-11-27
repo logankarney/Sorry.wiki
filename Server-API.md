@@ -5,7 +5,7 @@ All communication between the client and server is done in JSON. Since we're usi
 **NOTE:** In the examples, all strings are verbatim unless there's brackets around it, e.g. `[string]`, in which case it's a variable. 
 
 ## Client to Server API
-All JSON will be formatted as `{event: "event_type", data: {}}`, where `data` is an object with different fields depending on the `event_type` specified. In addition to the return values listed below, all events can return a message with a `type` of [`error`](#error).
+All JSON will be formatted as `{"event": "[event_type]", "data": {}}`, where `data` is an object with different fields depending on the `event_type` specified. In addition to the return values listed below, all events can return a message with a `type` of [`error`](#error).
 
 Clients may add more fields to `data` if desired, these will be ignored normally but could be useful for debugging, as they will be sent in any [`error`](#error) response.
 
