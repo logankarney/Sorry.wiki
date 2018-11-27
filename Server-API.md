@@ -96,6 +96,7 @@ Example:
 Sent when a player joins a game the user is in
 
 Data fields:
+* `game`: Name of the game
 * `name`: Username of the joining player
 * `color`: Color of the joining player
 
@@ -103,12 +104,14 @@ Data fields:
 Sent when a player leaves a game the user is in (currently only when the player's connection closes)
 
 Data fields:
+* `game`: Name of the game
 * `name`: Username of the player leaving
 
 #### `game_data`
 Sent to a user when they first join the game, and to all users when a new user joins to update the board state.
 
 Data fields:
+* `game`: Name of the game
 * `players`: List of player usernames and their colors
 * `turns`: List of which players have the next turns, in order (so the first user is currently taking their turn, the second user is next up, etc.)
 * `board`: State of the game board when they enter, where the key is "[color initial][pawn number]" and the value is the position on the board.
@@ -138,6 +141,7 @@ Example:
 Sent when a pawn is moved from [`update_pawn`](#update_pawn)
 
 Data fields:
+* `game`: Name of the game
 * `player`: Player that did the moving
 * `pawn`: Pawn that was updated
 * `new_position`: New position on the board
@@ -146,6 +150,7 @@ Data fields:
 Sent to indicate the current player's turn is over and the next player's turn starts
 
 Data fields:
+* `game`: Name of the game
 * `player`: Player whose turn it now is.
 
 #### `game_started`
