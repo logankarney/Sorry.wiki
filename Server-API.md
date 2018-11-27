@@ -92,7 +92,7 @@ Sent to a user when they first join the game, and to all users when a new user j
 Data fields:
 * `players`: List of player usernames and their colors
 * `turns`: List of which players have the next turns, in order (so the first user is currently taking their turn, the second user is next up, etc.)
-* `board`: State of the game board when they enter, where the key is the username and the value is a map of pawn numbers and position on the board.
+* `board`: State of the game board when they enter, where the key is "[color initial][pawn number]" and the value is the position on the board.
 
 Example:
 ```json
@@ -103,8 +103,14 @@ Example:
   },
   "turns": ["[username1]", "[username2]"],
   "board": {
-    "[username1]": {"1": "[B22]", "2": "[B22]", "3": "[B22]", "4": "[B22]"},
-    "[username2]": {"1": "[R22]", "2": "[R22]", "3": "[R22]", "4": "[R22]"},
+    "[B1]": "[B22]",
+    "[B2]": "[B22]",
+    "[B3]": "[B22]",
+    "[B4]": "[B22]",
+    "[R1]": "[R22]",
+    "[R2]": "[R22]",
+    "[R3]": "[R22]",
+    "[R4]": "[R22]",
   }
 }
 ```
