@@ -22,14 +22,14 @@ Note: You still need to send a `data` object in the JSON, just make it an empty 
 Return values: [`game_list`](#game_list)
 
 #### `join_game`
-Required fields: 
+Data fields: 
 * `color`: Desired color of the player, must be `yellow`, `blue`, `red`, or `green`
 * `name`: name of the game to join
 
 Return values: [`game_data`](#game_data), [`player_joined`](#player_joined)
 
 #### `create_game`
-Required fields:
+Data fields:
 * `name`: Name of the game to create
 * `color`: Desired color of the player, must be `yellow`, `blue`, `red`, or `green`
   
