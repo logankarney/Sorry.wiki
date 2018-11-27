@@ -54,6 +54,14 @@ Return events: [`pawn_updated`](#pawn_updated), [`next_turn`](#next_turn)
 
 If there's more than one pawn movement in a turn (i.e. a Sorry! card is played), send each movement separately, and set `turn_ends` to `false` for the first one(s), then set it to `true` for the last one.
 
+#### `start_game`
+Starts a game
+
+Data fields:
+* `game`: Game to start
+
+Return values: [`game_started`](#game_started), [`next_turn`](#next_turn)
+
 ## Server to Client API
 All JSON from the server will be in the format `{"event": "[event_type]", data: {}}` where `event` is one of the below types and `data` is an object with the fields specified per type below
 
@@ -139,6 +147,12 @@ Sent to indicate the current player's turn is over and the next player's turn st
 
 Data fields:
 * `player`: Player whose turn it now is.
+
+#### `game_started`
+Sent when someone starts the game or 4 players join
+
+Data fields:
+* `game`: Name of game that is starting
 
 #### `error`
 Sent as a response to any [client command](#client-to-server-api) that fails for some reason
